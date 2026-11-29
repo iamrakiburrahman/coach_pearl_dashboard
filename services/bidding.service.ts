@@ -3,6 +3,26 @@
 import { httpClient } from "@/axios/httpClients";
 import { revalidatePath } from "next/cache";
 
+interface ApiErrorLike {
+  response?: {
+    data?: {
+      message?: string;
+      detail?: string;
+    };
+  };
+  message?: string;
+}
+
+function getErrorMessage(error: unknown, fallback: string): string {
+  const err = error as ApiErrorLike | null | undefined;
+  return (
+    err?.response?.data?.message ||
+    err?.response?.data?.detail ||
+    err?.message ||
+    fallback
+  );
+}
+
 export interface FetchCurrentBiddingParams {
   page?: number;
   page_size?: number;
@@ -30,15 +50,11 @@ export const fetchCurrentBidding = async (params?: FetchCurrentBiddingParams) =>
       success: true,
       data: response,
     };
-  } catch (error: any) {
-    console.error("Error fetching current bidding:", error?.response?.data || error);
+  } catch (error: unknown) {
+    console.error("Error fetching current bidding:", error);
     return {
       success: false,
-      message:
-        error?.response?.data?.message ||
-        error?.response?.data?.detail ||
-        error?.message ||
-        "Failed to fetch current bidding data",
+      message: getErrorMessage(error, "Failed to fetch current bidding data"),
       data: null,
     };
   }
@@ -95,15 +111,11 @@ export const fetchBiddingAutomation = async () => {
       success: true,
       data: response,
     };
-  } catch (error: any) {
-    console.error("Error fetching bidding automation:", error?.response?.data || error);
+  } catch (error: unknown) {
+    console.error("Error fetching bidding automation:", error);
     return {
       success: false,
-      message:
-        error?.response?.data?.message ||
-        error?.response?.data?.detail ||
-        error?.message ||
-        "Failed to fetch bidding automation settings",
+      message: getErrorMessage(error, "Failed to fetch bidding automation settings"),
       data: null,
     };
   }
@@ -127,15 +139,11 @@ export const updateBiddingAutomation = async (
       success: true,
       data: response,
     };
-  } catch (error: any) {
-    console.error("Error updating bidding automation:", error?.response?.data || error);
+  } catch (error: unknown) {
+    console.error("Error updating bidding automation:", error);
     return {
       success: false,
-      message:
-        error?.response?.data?.message ||
-        error?.response?.data?.detail ||
-        error?.message ||
-        "Failed to update bidding automation settings",
+      message: getErrorMessage(error, "Failed to update bidding automation settings"),
       data: null,
     };
   }
@@ -159,15 +167,11 @@ export const toggleBiddingSystem = async (isEnabled: boolean) => {
       success: true,
       data: response,
     };
-  } catch (error: any) {
-    console.error("Error toggling bidding system:", error?.response?.data || error);
+  } catch (error: unknown) {
+    console.error("Error toggling bidding system:", error);
     return {
       success: false,
-      message:
-        error?.response?.data?.message ||
-        error?.response?.data?.detail ||
-        error?.message ||
-        "Failed to toggle bidding status",
+      message: getErrorMessage(error, "Failed to toggle bidding status"),
       data: null,
     };
   }
@@ -189,15 +193,11 @@ export const createBidding = async (payload: BiddingPayload) => {
       success: true,
       data: response,
     };
-  } catch (error: any) {
-    console.error("Error creating bidding configuration:", error?.response?.data || error);
+  } catch (error: unknown) {
+    console.error("Error creating bidding configuration:", error);
     return {
       success: false,
-      message:
-        error?.response?.data?.message ||
-        error?.response?.data?.detail ||
-        error?.message ||
-        "Failed to create bidding configuration",
+      message: getErrorMessage(error, "Failed to create bidding configuration"),
       data: null,
     };
   }
@@ -220,15 +220,11 @@ export const updateBidding = async (payload: Partial<BiddingPayload>, biddingId?
       success: true,
       data: response,
     };
-  } catch (error: any) {
-    console.error("Error updating bidding configuration:", error?.response?.data || error);
+  } catch (error: unknown) {
+    console.error("Error updating bidding configuration:", error);
     return {
       success: false,
-      message:
-        error?.response?.data?.message ||
-        error?.response?.data?.detail ||
-        error?.message ||
-        "Failed to update bidding configuration",
+      message: getErrorMessage(error, "Failed to update bidding configuration"),
       data: null,
     };
   }
@@ -277,18 +273,11 @@ export const fetchSlotBidders = async (
       success: true,
       data: response,
     };
-  } catch (error: any) {
-    console.error(
-      `Error fetching slot ${slotNumber} bidders for bidding ${biddingId}:`,
-      error?.response?.data || error
-    );
+  } catch (error: unknown) {
+    console.error(`Error fetching slot ${slotNumber} bidders for bidding ${biddingId}:`, error);
     return {
       success: false,
-      message:
-        error?.response?.data?.message ||
-        error?.response?.data?.detail ||
-        error?.message ||
-        "Failed to fetch slot bidders",
+      message: getErrorMessage(error, "Failed to fetch slot bidders"),
       data: null,
     };
   }
@@ -325,18 +314,11 @@ export const fetchLotteryTickets = async (
       success: true,
       data: response,
     };
-  } catch (error: any) {
-    console.error(
-      `Error fetching lottery tickets for bidding ${biddingId}:`,
-      error?.response?.data || error
-    );
+  } catch (error: unknown) {
+    console.error(`Error fetching lottery tickets for bidding ${biddingId}:`, error);
     return {
       success: false,
-      message:
-        error?.response?.data?.message ||
-        error?.response?.data?.detail ||
-        error?.message ||
-        "Failed to fetch lottery tickets",
+      message: getErrorMessage(error, "Failed to fetch lottery tickets"),
       data: null,
     };
   }
@@ -382,12 +364,23 @@ export interface BiddingSessionItem {
   created_at: string;
 }
 
+export interface BiddingSlotCoach {
+  id?: string;
+  user_id?: string | null;
+  name?: string;
+  full_name?: string;
+  email?: string | null;
+  avatar?: string | null;
+  rating?: string;
+  verified?: boolean;
+}
+
 export interface BiddingSlotDetail {
   id: string;
   slot_number: number;
   slot_type: "BIDDING" | "LOTTERY" | string;
   minimum_price: string;
-  winning_coach?: any;
+  winning_coach?: BiddingSlotCoach | string | null;
   winning_bid_amount?: string | null;
   winning_ticket_number?: string | null;
   current_top_bid?: string | null;
@@ -441,15 +434,11 @@ export const fetchBiddingSessions = async (params?: FetchBiddingSessionsParams) 
       success: true,
       data: response,
     };
-  } catch (error: any) {
-    console.error("Error fetching bidding sessions:", error?.response?.data || error);
+  } catch (error: unknown) {
+    console.error("Error fetching bidding sessions:", error);
     return {
       success: false,
-      message:
-        error?.response?.data?.message ||
-        error?.response?.data?.detail ||
-        error?.message ||
-        "Failed to fetch bidding sessions",
+      message: getErrorMessage(error, "Failed to fetch bidding sessions"),
       data: null,
     };
   }
@@ -466,15 +455,11 @@ export const fetchBiddingSessionById = async (id: string) => {
       success: true,
       data: response,
     };
-  } catch (error: any) {
-    console.error(`Error fetching bidding session ${id}:`, error?.response?.data || error);
+  } catch (error: unknown) {
+    console.error(`Error fetching bidding session ${id}:`, error);
     return {
       success: false,
-      message:
-        error?.response?.data?.message ||
-        error?.response?.data?.detail ||
-        error?.message ||
-        "Failed to fetch bidding session details",
+      message: getErrorMessage(error, "Failed to fetch bidding session details"),
       data: null,
     };
   }
@@ -498,20 +483,12 @@ export const finalizeBiddingSession = async (id: string) => {
       success: true,
       data: response,
     };
-  } catch (error: any) {
-    console.error(`Error finalizing bidding session ${id}:`, error?.response?.data || error);
+  } catch (error: unknown) {
+    console.error(`Error finalizing bidding session ${id}:`, error);
     return {
       success: false,
-      message:
-        error?.response?.data?.message ||
-        error?.response?.data?.detail ||
-        error?.message ||
-        "Failed to finalize bidding session",
+      message: getErrorMessage(error, "Failed to finalize bidding session"),
       data: null,
     };
   }
 };
-
-
-
-

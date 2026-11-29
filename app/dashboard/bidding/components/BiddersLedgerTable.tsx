@@ -109,16 +109,37 @@ export default function BiddersLedgerTable({
 
   const isLoading = isLotterySlot ? isLotteryLoading : isBiddersLoading;
 
+interface BidderRecord {
+  bid_id?: string;
+  id?: string;
+  amount?: string;
+  bid_amount?: string;
+  status?: string;
+  created_at?: string;
+  avatar?: string | null;
+  rating?: string;
+  coach_name?: string;
+  coach?: {
+    id?: string;
+    name?: string;
+    full_name?: string;
+    email?: string | null;
+    avatar?: string | null;
+    rating?: string;
+    verified?: boolean;
+  };
+}
+
   /* ── Normalise bidder list from real API shape ──
    * Response: { bidding_session_id, slot_number, bids_count, bids: [...] }
    */
   const { bidderList, bidsCount } = React.useMemo(() => {
-    if (!biddersResponse) return { bidderList: [], bidsCount: 0 };
+    if (!biddersResponse) return { bidderList: [] as BidderRecord[], bidsCount: 0 };
     // httpClient response may be wrapped: { data: { bids: [...], bids_count: N } }
     const payload =
       biddersResponse.data?.data ?? biddersResponse.data ?? biddersResponse;
 
-    const list: any[] = Array.isArray(payload?.bids)
+    const list: BidderRecord[] = Array.isArray(payload?.bids)
       ? payload.bids
       : Array.isArray(payload)
       ? payload
@@ -481,7 +502,7 @@ export default function BiddersLedgerTable({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border text-[13px]">
-                  {bidderList.map((bid: any, index: number) => {
+                  {bidderList.map((bid: BidderRecord, index: number) => {
                     /* Map real API fields: bid_id, amount, status, coach.* */
                     const coachName =
                       bid.coach?.full_name ||
@@ -489,7 +510,6 @@ export default function BiddersLedgerTable({
                       bid.coach_name ||
                       "Unknown Coach";
                     const avatar = bid.coach?.avatar || bid.avatar || "/default-avatar.svg";
-                    const initials = coachName?.[0]?.toUpperCase() ?? "?";
                     const email = bid.coach?.email || "—";
                     const rating = bid.coach?.rating || bid.rating || "—";
                     const verified = bid.coach?.verified ?? false;

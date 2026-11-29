@@ -10,7 +10,7 @@ export interface ApiSlotItem {
   minimum_price: string;
   current_top_bid?: string | null;
   total_bids_count?: number;
-  winning_coach?: any;
+  winning_coach?: unknown;
   winning_bid_amount?: string | null;
   // Fallbacks for legacy prop shapes
   slotName?: string;
@@ -29,7 +29,6 @@ interface BidsSlotsTableProps {
 
 export default function BidsSlotsTable({
   slots,
-  mainid,
   biddingOn,
   isToggling = false,
   onToggleBidding,

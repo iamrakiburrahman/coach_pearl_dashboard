@@ -14,7 +14,6 @@ import {
   MdConfirmationNumber,
   MdGavel,
   MdRefresh,
-  MdLocalActivity,
   MdWarning,
 } from "react-icons/md";
 import {
@@ -125,9 +124,10 @@ export default function BiddingSessionDetailPage() {
       } else {
         toast.error(res.message || "Failed to finalize bidding session");
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Error finalizing bidding session:", err);
-      toast.error(err?.message || "An unexpected error occurred while finalizing");
+      const msg = err instanceof Error ? err.message : "An unexpected error occurred while finalizing";
+      toast.error(msg);
     } finally {
       setIsFinalizing(false);
     }
@@ -181,7 +181,6 @@ export default function BiddingSessionDetailPage() {
     return [];
   }, [session]);
 
-  const activeSlot = slots.find((s) => s.slot_number === activeSlotNumber) || slots[0];
   const isFinalized = Boolean(session?.is_finalized);
 
   if (isLoading) {
@@ -388,9 +387,9 @@ export default function BiddingSessionDetailPage() {
             const isSelected = slot.slot_number === activeSlotNumber;
             const isLottery = slot.slot_type === "LOTTERY" || slot.slot_number === 5;
             const winningCoachName =
-              slot.winning_coach?.name ||
-              slot.winning_coach?.full_name ||
-              (typeof slot.winning_coach === "string" ? slot.winning_coach : null);
+              typeof slot.winning_coach === "string"
+                ? slot.winning_coach
+                : slot.winning_coach?.name || slot.winning_coach?.full_name || null;
 
             return (
               <button

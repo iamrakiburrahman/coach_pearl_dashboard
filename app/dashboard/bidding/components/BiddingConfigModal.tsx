@@ -172,7 +172,7 @@ function BiddingConfigForm({
   };
 
   return (
-    <div className="font-sans text-left p-2 space-y-5 max-h-[85vh] overflow-y-auto">
+    <div className="font-sans text-left p-2 space-y-5">
       {/* Title */}
       <div>
         <h3 className="text-xl font-bold text-slate-800 font-sans tracking-tight">
@@ -456,7 +456,8 @@ export default function BiddingConfigModal({
       isOpen={isOpen}
       onClose={onClose}
       showCloseButton={false}
-      size="md"
+      size="xl"
+      className="!max-w-2xl"
     >
       {isOpen && (
         <BiddingConfigForm
