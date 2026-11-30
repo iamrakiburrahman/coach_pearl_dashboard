@@ -67,6 +67,7 @@ export interface UpdatePlatformSettingsPayload {
     session_commission?: number | string;
     call_commission_percentage?: number | string;
     text_commission_percentage?: number | string;
+    support_email?: string;
 }
 
 export const updatePlatformSettings = async (payload: UpdatePlatformSettingsPayload) => {
