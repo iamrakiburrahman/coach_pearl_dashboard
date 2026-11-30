@@ -20,7 +20,8 @@ import {
   MdChevronLeft,
   MdStackedLineChart,
   MdArticle,
-  MdDiscount
+  MdDiscount,
+  MdStars
 } from "react-icons/md";
 import { Modal } from "@/components/ui/modal";
 import { Button } from "@/components/ui/button";
@@ -133,6 +134,12 @@ export default function DashboardLayout({
         description: "Create, configure, and monitor subscription discounts, promo codes, and user grants",
       };
     }
+    if (pathname.startsWith("/dashboard/credit-packs")) {
+      return {
+        title: "Credit Packs",
+        description: "Configure cold-message credit pack names, credit amounts, and pricing for coaches",
+      };
+    }
     if (pathname.startsWith("/dashboard/bidding")) {
       return {
         title: "Bidding Management",
@@ -185,6 +192,7 @@ export default function DashboardLayout({
     { name: "Financial Reports", path: "/dashboard/financial", icon: <MdBarChart className="w-5 h-5" /> },
     { name: "Payment & Payout", path: "/dashboard/payout", icon: <MdCreditCard className="w-5 h-5" /> },
     { name: "Discounts", path: "/dashboard/discounts", icon: <MdDiscount className="w-5 h-5" /> },
+    { name: "Credit Packs", path: "/dashboard/credit-packs", icon: <MdStars className="w-5 h-5" /> },
     { name: "Bidding Management", path: "/dashboard/bidding", icon: <MdGavel className="w-5 h-5" /> },
     { name: "Reports & Moderation", path: "/dashboard/reports", icon: <MdFlag className="w-5 h-5" /> },
     { name: "Marketing Analytics", path: "/dashboard/marketing-analytics", icon: <MdStackedLineChart className="w-5 h-5" /> },
