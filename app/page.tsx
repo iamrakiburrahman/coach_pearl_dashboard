@@ -10,8 +10,8 @@ import { loginAction } from "@/services/auth.service";
 
 export default function Login() {
   const router = useRouter();
-  const [email, setEmail] = React.useState("admin@mail.com");
-  const [password, setPassword] = React.useState("admin");
+  const [email, setEmail] = React.useState("");
+  const [password, setPassword] = React.useState("");
   const [rememberMe, setRememberMe] = React.useState(false);
   const [showPassword, setShowPassword] = React.useState(false);
   const [error, setError] = React.useState("");
@@ -54,14 +54,6 @@ export default function Login() {
     setError("");
     setSuccessMsg("");
     handleLogin({ email, password, rememberMe });
-  };
-
-  const handleQuickLogin = (quickEmail: string, quickPass: string) => {
-    setEmail(quickEmail);
-    setPassword(quickPass);
-    setError("");
-    setSuccessMsg("");
-    handleLogin({ email: quickEmail, password: quickPass, rememberMe: true });
   };
 
   return (
@@ -126,7 +118,7 @@ export default function Login() {
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isPending}
                 className="w-full rounded-xl border border-border px-4 py-3 text-base text-foreground bg-transparent focus:outline-none focus:ring-2 focus:ring-ring transition-all"
-                placeholder="admin@gmail.com"
+                placeholder="Enter your email"
               />
             </div>
 
@@ -224,33 +216,6 @@ export default function Login() {
                 "Sign In"
               )}
             </Button>
-          </div>
-
-          {/* Quick Dev Login Shortcuts */}
-          <div className="pt-4 border-t border-dashed border-border/80 space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground text-center">
-              Quick Dev Login (1-Click)
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                disabled={isPending}
-                onClick={() => handleQuickLogin("admin@mail.com", "admin")}
-                className="w-full py-2 px-3 text-xs font-medium rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors cursor-pointer text-center"
-              >
-                ⚡ admin@mail.com
-                <span className="block text-[10px] text-emerald-600">pass: admin</span>
-              </button>
-              <button
-                type="button"
-                disabled={isPending}
-                onClick={() => handleQuickLogin("rakibhassan305@gmail.com", "admin")}
-                className="w-full py-2 px-3 text-xs font-medium rounded-lg bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100 transition-colors cursor-pointer text-center"
-              >
-                ⚡ rakibhassan305
-                <span className="block text-[10px] text-blue-600">pass: admin</span>
-              </button>
-            </div>
           </div>
         </form>
       </div>
