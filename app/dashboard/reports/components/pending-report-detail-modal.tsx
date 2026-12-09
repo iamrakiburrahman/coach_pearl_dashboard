@@ -817,7 +817,13 @@ function ReportDetailContent({
           </div>
 
           <div className="p-3.5 bg-zinc-50 border border-border rounded-xl text-xs text-slate-800 leading-relaxed">
-            {postTarget?.caption || flaggedMessage || details}
+            {postTarget
+              ? postTarget.caption?.trim()
+                ? postTarget.caption
+                : postTarget.media && postTarget.media.length > 0
+                  ? "(Media post — no text caption)"
+                  : "(Empty post)"
+              : flaggedMessage || "The reported post is no longer available."}
           </div>
 
           {postTarget?.media && postTarget.media.length > 0 && (
@@ -913,7 +919,11 @@ function ReportDetailContent({
           </div>
 
           <div className="p-3.5 bg-zinc-50 border border-border rounded-xl text-xs text-slate-900 leading-relaxed font-medium">
-            &ldquo;{commentTarget?.content || flaggedMessage || details}&rdquo;
+            {commentTarget
+              ? commentTarget.content?.trim()
+                ? `\u201c${commentTarget.content}\u201d`
+                : "(Empty comment)"
+              : flaggedMessage || "The reported comment is no longer available."}
           </div>
 
           {commentTarget?.post_caption && (

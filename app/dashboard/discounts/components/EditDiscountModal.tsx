@@ -294,10 +294,6 @@ function EditDiscountForm({
       setErrorMessage("Please enter a discount campaign name.");
       return;
     }
-    if (selectedPlanIds.length === 0) {
-      setErrorMessage("Please select at least one applicable subscription plan.");
-      return;
-    }
 
     let finalDiscountValue = "0.00";
     if (discountType === "FREE") {
@@ -457,7 +453,8 @@ function EditDiscountForm({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <label className="text-xs font-bold text-slate-800">
-              Applicable Subscription Plans <span className="text-red-500">*</span>
+              Applicable Subscription Plans{" "}
+              <span className="text-slate-400 font-normal">(Optional)</span>
             </label>
             <span className="text-[11px] font-semibold text-foreground">
               ({selectedPlanIds.length} selected)
